@@ -5,6 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Monteiro &amp; Associados | Advocacia &amp; Consultoria Jurídica</title>
     <meta name="description" content="Escritório de advocacia com mais de 20 anos de experiência. Direito empresarial, tributário, trabalhista e civil. Agende sua consulta.">
+    <script>
+      fetch('status.json')
+        .then(response => response.json())
+        .then(data => {
+          if (data.manutencao === false) {
+            window.location.href = "manutencao.html";
+          }
+        })
+        .catch(() => {
+          console.log("Arquivo status.json não encontrado.");
+        });
+    </script>
     <meta name="author" content="Monteiro & Associados" />
     
     
